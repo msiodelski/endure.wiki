@@ -81,7 +81,7 @@ $ endure collect -i bridge101 -a 127.0.0.1:8080 --prometheus
 The above command makes the metrics available to Prometheus on the following endpoint: `http://127.0.0.1:8080`. To test the endpoint with `curl` try the following command from the terminal. An example output is also shown below.
 
 ```
-$ curl 127.0.0.1:8080
+$ curl 127.0.0.1:8080/metrics
 # HELP opcode_boot_requests_total Total number of the BootRequest messages.
 # TYPE opcode_boot_requests_total gauge
 opcode_boot_requests_total 0
