@@ -36,6 +36,12 @@ $ endure collect -i bridge101 -i bridge102 -c stdout
 
 The `-c stdout` argument configures the program to output collected metrics into the console periodically.
 
+Listening on the local loopback interface has no practical application in production, however it may be useful for testing purposes. The `--loopback` switch is an alias for the `-i [loopback name]` (e.g., `-i lo`). However, the `--loopback` argument cannot be combined with `-i`.
+
+```
+$ endure collect --loopback -c stdout
+```
+
 ## Supported Metrics
 
 Endure can gather and report the following metrics for the DHCPv4 service.
