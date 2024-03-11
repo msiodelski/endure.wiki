@@ -82,6 +82,7 @@ The above command makes the metrics available to Prometheus on the following end
 
 ```
 $ curl 127.0.0.1:8080/metrics
+
 # HELP opcode_boot_requests_total Total number of the BootRequest messages.
 # TYPE opcode_boot_requests_total gauge
 opcode_boot_requests_total 0
@@ -117,7 +118,7 @@ retransmit_secs_avg 0.0
 $ endure collect -i bridge101 -a 127.0.0.1:8080 --sse
 ```
 
-The periodic output over the SSE can also be tested with curl:
+The periodic output over the SSE can also be tested with `curl`:
 
 ```
 $ curl 127.0.0.1:8080/sse
@@ -127,4 +128,16 @@ data: {"event_type":"PeriodicReport","payload":{"time":"2024-03-11T18:34:41.2409
 
 ### REST API
 
+The future goal is to expose a REST API to manage the running **endure** program. Right now, the REST API is limited to a single endpoint to receive the gathered metrics in the JSON format.
 
+```
+$ endure collect -i bridge101 -a 127.0.0.1:8080 --api
+```
+
+Try the API with `curl`:
+
+```
+$ curl 127.0.0.1:8080/api/metrics
+
+{"time":"2024-03-11T18:38:59.178268+01:00","opcode_boot_requests_count":0,"opcode_boot_replies_count":0,"opcode_invalid_count":0,"opcode_boot_requests_percent":0.0,"opcode_boot_replies_percent":0.0,"opcode_invalid_percent":0.0,"retransmit_percent":0.0,"retransmit_secs_avg":0.0,"retransmit_longest_trying_client":""}
+```
