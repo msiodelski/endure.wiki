@@ -1,5 +1,37 @@
 **endure** is a DHCP diagnostics utility running side-by-side with your DHCP server or relay, gathering various metrics and chasing issues. This page contains helpful information about the program installation and usage. Thank you for choosing this software.
 
-## System Requirements
 
-TBD
+## System and Software Requirements
+
+Endure has been tested on Ubuntu 22 and macOS Sonoma 14.1.1. It requires [libpcap](https://www.tcpdump.org) library.
+
+To compile the program on Ubuntu 22, first install `libpcap-dev`:
+
+```
+$ apt install libpcap-dev
+```
+
+## Building with Cargo
+
+Endure is written in [Rust](https://www.rust-lang.org) and can be compiled using the [cargo](https://doc.rust-lang.org/cargo/) utility. The minimal required `rustc` version is 1.74.
+
+```
+$ cd endure
+$ cargo build --release
+```
+
+The resulting binary can be found in the `endure/target/release` directory.
+
+## Installing from Packages
+
+A `.deb` package is provided with each release on the [Releases Page](https://github.com/msiodelski/endure/releases). Other package formats will be available shortly.
+
+## Running the Utility
+
+Suppose your DHCP server is responding to the traffic on the interfaces `bridge101` and `bridge102`. You can start monitoring the server with the following command:
+
+```
+$ endure collect -i bridge101 -i bridge102 -c stdout
+```
+
+The `-c stdout` argument configures the program to output collected metrics into the console periodically.
