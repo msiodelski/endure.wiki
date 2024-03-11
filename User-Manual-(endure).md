@@ -35,3 +35,31 @@ $ endure collect -i bridge101 -i bridge102 -c stdout
 ```
 
 The `-c stdout` argument configures the program to output collected metrics into the console periodically.
+
+## Supported Metrics
+
+**endure** can gather and report the following metrics for the DHCPv4 service.
+
+| Metric | Description |
+|--------|-------------|
+|`opcode_boot_requests_count`|A total number of `BootRequest` packets|
+|`opcode_boot_replies_count`|A total number of `BootRequest` packets|
+|`opcode_invalid_count`|A total number of invalid packets (having invalid `opcode`)|
+|`opcode_boot_requests_percent`|A percentage of `BootRequest` packets|
+|`opcode_boot_replies_percent`|A percentage of the `BootReply` packets|
+|`opcode_invalid_percent`|A percentage of neither request nor reply packets|
+|`retransmit_percent`|Percent of retransmissions|
+|`retransmit_secs_avg`|Average number of seconds the DHCP clients have been retrying to acquire a lease|
+|`retransmit_longest_trying_client`|MAC address of a client who has been trying to get the lease the longest|
+
+## Metrics Reporting Channels
+
+### CSV File or Console
+
+### Export to Prometheus
+
+### Server Sent Events (SSE)
+
+### REST API
+
+
