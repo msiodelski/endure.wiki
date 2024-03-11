@@ -61,13 +61,13 @@ Endure can report the metrics in several different ways, both periodically and o
 The CSV format is the easiest to generate and consume. The `-c stdout` configures the generation of the periodic metrics report to the console. The `-r` argument specifies an interval in seconds between the consecutive reports. The default interval is 5 seconds.
 
 ```
-$ endure collect -i bridge101 -i bridge102 -c stdout -r 3
+$ endure collect -i bridge101 -c stdout -r 3
 ```
 
 In order to direct the output to a specific file, specify the file path instead of the `stdout` keyword.
 
 ```
-$ endure collect -i bridge101 -i bridge102 -c /tmp/report.csv
+$ endure collect -i bridge101 -c /tmp/report.csv
 ```
 
 ### Export to Prometheus
