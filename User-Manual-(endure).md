@@ -111,6 +111,20 @@ retransmit_secs_avg 0.0
 
 ### Server Sent Events (SSE)
 
+[SSE](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) is a popular and easy-to-use mechanism to subscribe to and receive the events from the monitored system. Endure utilizes this mechanism to expose the periodic metrics reports to the subscribers, such as web services.
+
+```
+$ endure collect -i bridge101 -a 127.0.0.1:8080 --sse
+```
+
+The periodic output over the SSE can also be tested with curl:
+
+```
+$ curl 127.0.0.1:8080/sse
+
+data: {"event_type":"PeriodicReport","payload":{"time":"2024-03-11T18:34:41.240978+01:00","opcode_boot_requests_count":0,"opcode_boot_replies_count":0,"opcode_invalid_count":0,"opcode_boot_requests_percent":0.0,"opcode_boot_replies_percent":0.0,"opcode_invalid_percent":0.0,"retransmit_percent":0.0,"retransmit_secs_avg":0.0,"retransmit_longest_trying_client":""}}
+```
+
 ### REST API
 
 
