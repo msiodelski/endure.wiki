@@ -72,6 +72,43 @@ $ endure collect -i bridge101 -c /tmp/report.csv
 
 ### Export to Prometheus
 
+[Prometheus](https://prometheus.io) is a popular metrics collecting and monitoring solution. Endure implements a Prometheus exporter making it possible to benefit from the graphical data presentation and alarms supported by Prometheus. Running the following command:
+
+```
+$ endure collect -i bridge101 -a 127.0.0.1:8080 --prometheus
+```
+
+The above command makes the metrics available to Prometheus on the following endpoint: `http://127.0.0.1:8080`. To test the endpoint with `curl` try the following command from the terminal. An example output is also shown below.
+
+```
+$ curl 127.0.0.1:8080
+# HELP opcode_boot_requests_total Total number of the BootRequest messages.
+# TYPE opcode_boot_requests_total gauge
+opcode_boot_requests_total 0
+# HELP opcode_boot_replies_total Total number of the BootReply messages.
+# TYPE opcode_boot_replies_total gauge
+opcode_boot_replies_total 0
+# HELP opcode_boot_replies_total Total number of the invalid messages.
+# TYPE opcode_boot_replies_total gauge
+opcode_boot_replies_total 0
+# HELP opcode_boot_requests_percent Percentage of the BootRequest messages.
+# TYPE opcode_boot_requests_percent gauge
+opcode_boot_requests_percent 0.0
+# HELP opcode_boot_replies_percent Percentage of the BootReply messages.
+# TYPE opcode_boot_replies_percent gauge
+opcode_boot_replies_percent 0.0
+# HELP opcode_invalid_percent Percentage of the invalid messages.
+# TYPE opcode_invalid_percent gauge
+opcode_invalid_percent 0.0
+# HELP retransmit_percent Percentage of the retransmissions in the mssages sent by clients.
+# TYPE retransmit_percent gauge
+retransmit_percent 0.0
+# HELP retransmit_secs_avg Average retransmission time (i.e. average time in retransmissions to acquire a new lease).
+# TYPE retransmit_secs_avg gauge
+retransmit_secs_avg 0.0
+# EOF
+```
+
 ### Server Sent Events (SSE)
 
 ### REST API
