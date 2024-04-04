@@ -13,3 +13,7 @@ _Note that **endure** is a new project that is gradually gaining the desired fun
 ## User's Manual
 
 Please refer to the [User's Manual](User-Manual-(endure)) for the installation notes and detailed program usage information.
+
+## Features
+
+The [Features](Features) page lists the existing features and the ideas for new features along with their implementation status. You can monitor this list if you're interested in the project roadmap. You can influence this list by sending your ideas for new features.
