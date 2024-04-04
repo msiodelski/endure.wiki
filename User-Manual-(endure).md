@@ -169,3 +169,49 @@ $ curl 127.0.0.1:8080/api/metrics
 
 {"time":"2024-03-11T18:38:59.178268+01:00","opcode_boot_requests_count":0,"opcode_boot_replies_count":0,"opcode_invalid_count":0,"opcode_boot_requests_percent":0.0,"opcode_boot_replies_percent":0.0,"opcode_invalid_percent":0.0,"retransmit_percent":0.0,"retransmit_secs_avg":0.0,"retransmit_longest_trying_client":""}
 ```
+
+## Working with Traffic Captures
+Traffic captures are useful for traffic analysis and are often gathered with the tools such as `tcpdump` or `wireshark`. Endure also offers generating them during the traffic analysis on selected interfaces. Include the optional `-p` command line switch to specify the location of the generated `.pcap` files:
+
+```
+$ endure collect -i bridge101 -i bridge102 -c stdout -p /tmp/pcap
+```
+
+In the example above, the program will create two capture files, one for each interface in the specified directory. The directory must exist before running the tool, or it will exit with an error.
+
+The traffic captures can be analyzed offline using the following command:
+
+```
+$ endure read --pcap capture.pcap --json
+```
+
+This command processes the entire file and reports the relevant metrics in JSON format. For example:
+
+```
+{
+  "opcode_boot_replies_count": 370,
+  "opcode_boot_replies_percent": 40.5,
+  "opcode_boot_requests_count": 543,
+  "opcode_boot_requests_percent": 59.4,
+  "opcode_invalid_count": 0,
+  "opcode_invalid_percent": 0.0,
+  "retransmit_longest_trying_client": "00:0c:01:02:04:73",
+  "retransmit_percent": 65.9,
+  "retransmit_secs_avg": 3.7
+}
+```
+
+The same report can be returned in the CSV format:
+```
+$ endure read --pcap capture.pcap --csv
+```
+
+Note that the returned reports contain a snapshot of the metrics at the end of the file processing. The metrics are computed from all packets in the capture file. For long traffic captures, however, it may be more practical to report partial metrics similar to the ones returned during the online traffic analysis on the network interfaces. The partial metrics are returned when the `--stream` switch is present. For example:
+
+```
+$ endure read --pcap capture.pcap --csv --stream
+```
+
+The partial metrics are generated after every 100 analyzed packets. For example, if a capture contains 1000 packets, the command above will return 10 rows with the partial metrics collected for the preceding 100 packets.
+
+The `--stream` switch is incompatible with the `--json` switch.
