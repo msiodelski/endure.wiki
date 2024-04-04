@@ -8,7 +8,7 @@ DHCP servers assign configurations to the devices connecting to the network. Fin
 
 The **endure** program is a diagnostic and monitoring tool running side-by-side with the DHCP service, collecting available information about the inbound and outbound traffic. As it is not part of the DHCP server, it has an objective view of the service and is not prone to functional or performance problems caused by the monitored server. It creates metrics that it can export in a variety of formats (i.e., CSV files, Prometheus metrics, Server Sent Events, and over the REST API).
 
-_Note that **endure** is a new project that is gradually gaining the desired functionality. Early versions are limited to several basic metrics. Please track the progress for new metrics. It is also highly valuable for me to heat input from the DHCP service maintainers about the metrics they desire. Working on real cases is the most productive way of running a project!_
+_Note that **endure** is a new project that is gradually gaining the desired functionality. Early versions are limited to several basic metrics. Please track the progress for new metrics. It is also highly valuable for me to hear input from the DHCP service maintainers about the metrics they desire. Working on real cases is the most productive way of running a project!_
 
 ## User's Manual
 
