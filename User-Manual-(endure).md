@@ -6,7 +6,6 @@
 - [Building with Cargo](#building-with-cargo)
 - [Installing from Packages](#installing-from-packages)
 - [Running the Utility](#running-the-utility)
-- [Capture File Analysis](#capture-file-analysis)
 - [Supported Metrics](#supported-metrics)
 - [Metrics Reporting Channels](#metrics-reporting-channels)
   * [CSV File or Console](#csv-file-or-console)
@@ -55,8 +54,6 @@ Listening on the local loopback interface has no practical application in produc
 ```
 $ endure collect --loopback -c stdout
 ```
-
-## Capture File Analysis
 
 Having a capture file named `capture.pcap` it is possible to gather the same metrics using the `read` command:
 
