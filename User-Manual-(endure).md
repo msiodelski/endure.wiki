@@ -42,21 +42,43 @@ Listening on the local loopback interface has no practical application in produc
 $ endure collect --loopback -c stdout
 ```
 
+### Capture File Analysis
+
+Having a capture file named `capture.pcap` it is possible to gather the same metrics using the `read` command:
+
+```
+$ endure read --pcap capture.pcap --json
+```
+
+It will produce a report in the JSON format containing the metrics computed from all the DHCP packets in the capture file. The same report can be produced in the CSV format using the `--csv` switch.
+
+Finally, using the `--stream` switch it is possible to generate a CSV output with several rows, each row presenting metrics for the last 100 packets. For example:
+
+```
+$ endure read --pcap capture.pcap --csv --stream
+```
+
 ## Supported Metrics
 
 Endure can gather and report the following metrics for the DHCPv4 service.
 
 | Metric | Description |
 |--------|-------------|
-|`opcode_boot_requests_count`|A total number of `BootRequest` packets|
-|`opcode_boot_replies_count`|A total number of `BootRequest` packets|
-|`opcode_invalid_count`|A total number of invalid packets (having invalid `opcode`)|
-|`opcode_boot_requests_percent`|A percentage of `BootRequest` packets|
-|`opcode_boot_replies_percent`|A percentage of the `BootReply` packets|
-|`opcode_invalid_percent`|A percentage of neither request nor reply packets|
-|`retransmit_percent`|Percent of retransmissions|
+|`opcode_boot_requests_count`|A total number of `BootRequest` messages|
+|`opcode_boot_replies_count`|A total number of `BootRequest` messages|
+|`opcode_invalid_count`|A total number of invalid messages (having invalid `OpCode`)|
+|`opcode_boot_requests_percent`|A percentage of `BootRequest` messages|
+|`opcode_boot_replies_percent`|A percentage of the `BootReply` messages|
+|`opcode_invalid_percent`|A percentage of neither request nor reply messages|
+|`opcode_boot_requests_percent_100`|A percentage of `BootRequest` messages in last 100 packets|
+|`opcode_boot_replies_percent_100`|A percentage of the `BootReply` messages in last 100 packets|
+|`opcode_invalid_percent_100`|A percentage of neither request nor reply messages in last 100 packets|
+|`retransmit_percent`|Percentage of retransmissions|
 |`retransmit_secs_avg`|Average number of seconds the DHCP clients have been retrying to acquire a lease|
 |`retransmit_longest_trying_client`|MAC address of a client who has been trying to get the lease the longest|
+|`retransmit_percent_100`|Percentage of retransmissions in last 100 packets|
+|`retransmit_secs_avg_100`|Average number of seconds the DHCP clients have been retrying to acquire a lease in last 100 packets|
+|`retransmit_longest_trying_client_100`|MAC address of a client who has been trying to get the lease the longest in last 100 packets|
 
 ## Metrics Reporting Channels
 
