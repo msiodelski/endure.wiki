@@ -10,6 +10,11 @@ Status: _implemented_
 
 A user can optionally enable saving the listened traffic into the `.pcap` files. The `.pcap` files can be subsequently analyzed and the relevant metrics should be returned in the CSV or JSON formats.
 
+## Power Conservation Mode
+Status: _new_
+
+The tool may get very busy when monitoring high traffic systems. Therefore, it should have an option to enable the power conservation mode. In this mode it should reduce work cycles to an acceptable minimum. The tool in the PC mode should be smart enough to catch the most important data and performance regressions, however some loss of precision is unavoidable. For example, it may keep tracking the changing trends but spend less computing cycles on the metrics that have been stable or are less important.
+
 ## Metrics Reporting Formats
 
 ### CSV
