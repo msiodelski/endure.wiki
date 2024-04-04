@@ -1,5 +1,19 @@
 **endure** is a DHCP diagnostics utility running side-by-side with your DHCP server or relay, gathering various metrics and chasing issues. This page contains helpful information about the program installation and usage. Thank you for choosing this software.
 
+## Table of Contents
+
+- [System and Software Requirements](#system-and-software-requirements)
+- [Building with Cargo](#building-with-cargo)
+- [Installing from Packages](#installing-from-packages)
+- [Running the Utility](#running-the-utility)
+  * [Capture File Analysis](#capture-file-analysis)
+- [Supported Metrics](#supported-metrics)
+- [Metrics Reporting Channels](#metrics-reporting-channels)
+  * [CSV File or Console](#csv-file-or-console)
+  * [Export to Prometheus](#export-to-prometheus)
+  * [Server Sent Events (SSE)](#server-sent-events--sse-)
+  * [REST API](#rest-api)
+- [Working with Traffic Captures](#working-with-traffic-captures)
 
 ## System and Software Requirements
 
