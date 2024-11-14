@@ -13,6 +13,7 @@
   * [Server Sent Events (SSE)](#server-sent-events--sse-)
   * [REST API](#rest-api)
 - [Working with Traffic Captures](#working-with-traffic-captures)
+- [Integration with Prometheus and Grafana](#integration-with-prometheus-and-grafana)
 
 ## System and Software Requirements
 
@@ -232,3 +233,27 @@ $ endure read --pcap capture.pcap --csv --stream
 The partial metrics are generated after every 100 analyzed packets. For example, if a capture contains 1000 packets, the command above will return 10 rows with the partial metrics collected for the preceding 100 packets.
 
 The `--stream` switch is incompatible with the `--json` switch.
+
+## Integration with Prometheus and Grafana
+
+Endure source code includes a [Docker Compose](https://docs.docker.com/compose/) configuration that launches
+two containers, one with a [Prometheus](https://prometheus.io) instance, and one with [Grafana](https://grafana.com).
+This setup requires that [Host network driver](https://docs.docker.com/engine/network/drivers/host/) is enabled
+in Docker.
+
+Launch the containers using the following commands:
+
+```
+$ cd docker
+$ docker compose up
+```
+
+Prometheus is configured to scrape the metrics from http://localhost:9100. Make sure that `endure`
+makes the metrics available on that address and port. For example:
+
+```
+./endure collect --loopback  --prometheus --http-address 127.0.0.1:9100
+```
+
+Open Grafana dashboard in the browser on http://localhost:3000. Navigate to `Dashboards` to
+monitor the metrics exported by `endure`.
