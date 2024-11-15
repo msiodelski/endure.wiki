@@ -54,5 +54,7 @@ Status: _implemented_
 
 The metrics should include the data about the retransmissions. It includes the number of retransmissions (i.e., packets with non-zero `secs` value), the average retransmission time, and the MAC address of the client who has the longest retransmission time.
 
+### DHCPv4 4-way exchange roundtrip time
+Status: _implemented_
 
-
+The metrics should include the time between receiving the messages from the client and respective responses from the server. That is a time between Discover and Offer, a time beteween Request and Ack, and finally the time between Discover and Ack.
