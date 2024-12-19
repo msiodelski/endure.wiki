@@ -82,21 +82,12 @@ Endure can gather and report the following metrics for the DHCPv4 service.
 |`bootp_opcode_boot_requests_percent`|A percentage of `BootRequest` messages|
 |`bootp_opcode_boot_replies_percent`|A percentage of the `BootReply` messages|
 |`bootp_opcode_invalid_percent`|A percentage of neither request nor reply messages|
-|`bootp_opcode_boot_requests_percent_100`|A percentage of `BootRequest` messages in last 100 packets|
-|`bootp_opcode_boot_replies_percent_100`|A percentage of the `BootReply` messages in last 100 packets|
-|`bootp_opcode_invalid_percent_100`|A percentage of neither request nor reply messages in last 100 packets|
 |`bootp_retransmit_percent`|Percentage of retransmissions|
 |`bootp_retransmit_secs_avg`|Average number of seconds the DHCP clients have been retrying to acquire a lease|
 |`bootp_retransmit_longest_trying_client`|MAC address of a client who has been trying to get the lease the longest|
-|`bootp_retransmit_percent_100`|Percentage of retransmissions in last 100 packets|
-|`bootp_retransmit_secs_avg_100`|Average number of seconds the DHCP clients have been retrying to acquire a lease in last 100 packets|
-|`bootp_retransmit_longest_trying_client_100`|MAC address of a client who has been trying to get the lease the longest in last 100 packets|
 |`dhcpv4_roundtrip_dora_milliseconds_avg`|Average time in milliseconds to complete a successful 4-way (DORA) exchange|
 |`dhcpv4_roundtrip_dora_do_milliseconds_avg`|Average time in milliseconds to complete a Discover/Offer exchange during the 4-way (DORA) exchange|
 |`dhcpv4_roundtrip_dora_ra_milliseconds_avg`|Average time in milliseconds to complete a Request/Ack exchange during the 4-way (DORA) exchange|
-|`dhcpv4_roundtrip_dora_milliseconds_avg_100`|Average time in milliseconds to complete a successful 4-way (DORA) exchange for last 100 DHCPv4 transactions|
-|`dhcpv4_roundtrip_dora_do_milliseconds_avg_100`|Average time in milliseconds to complete a Discover/Offer exchange during the 4-way (DORA) exchange in last 100 transactions|
-|`dhcpv4_roundtrip_dora_ra_milliseconds_avg_100`|Average time in milliseconds to complete a Request/Ack exchange during the 4-way (DORA) exchange in last 100 transactions|
 
 ## Metrics Reporting Channels
 
